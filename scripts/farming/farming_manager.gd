@@ -4,7 +4,9 @@ extends Node2D
 signal notification(text: String)
 
 const INSET: float = 2.0
+const MOISTURE_DECAY: float = 0.01
 
+var irrigators: Array[Building] = []
 var fields: Dictionary = {}          # Vector2i cell -> CropState
 
 
@@ -37,13 +39,28 @@ func simulation_step(delta: float) -> void:
 			continue
 		advance_crop(state, Content.crops[state.crop_id], delta)
 		changed = true
+	for well in irrigators:
+		irrigate_around(well.origin_cell, well.data.irrigation_radius, 0.2)
+		changed = true
 	if changed:
 		queue_redraw()
+
+
+func register_irrigator(building: Building) -> void:
+	irrigators.append(building)
+
+
+func irrigate_around(center: Vector2i, radius: int, amount: float) -> void:
+	for cell: Vector2i in fields:
+		if absi(cell.x - center.x) <= radius and absi(cell.y - center.y) <= radius:
+			var state: CropState = fields[cell]
+			state.moisture = minf(1.0, state.moisture + amount)
 
 
 func advance_crop(state: CropState, crop: CropData, delta_seconds: float) -> void:
 	if state.is_mature():
 		return
+	state.moisture = maxf(0.0, state.moisture - MOISTURE_DECAY * crop.water_requirement * delta_seconds)
 	var water_factor := 1.0 if state.moisture > 0.0 else 0.5
 	var soil_factor := maxf(0.25, state.soil_quality)
 	var growth_rate := water_factor * soil_factor
@@ -73,6 +90,12 @@ func harvest(cell: Vector2i, output: Inventory) -> int:
 	return amount
 
 
+func clear() -> void:
+	fields.clear()
+	irrigators.clear()
+	queue_redraw()
+
+
 func _draw() -> void:
 	var cell_px := Vector2(WorldGrid.CELL_SIZE)
 	for cell: Vector2i in fields:
@@ -88,4 +111,5 @@ func _color_for(state: CropState) -> Color:
 		return soil
 	if state.is_mature():
 		return Color(0.95, 0.80, 0.20)
-	return soil.lerp(Color(0.25, 0.65, 0.20), state.growth_progress)
+	var color := soil.lerp(Color(0.25, 0.65, 0.20), state.growth_progress)
+	return color if state.moisture > 0.0 else color.darkened(0.35)

@@ -18,3 +18,4 @@ extends Resource
 @export var sells_items: bool = false
 @export var input_capacity: int = 100
 @export var output_capacity: int = 100
+@export var irrigation_radius: int = 0 # >0 makes this building a water source

@@ -6,5 +6,4 @@
 script = ExtResource("1_11lrc")
 id = &"wheat"
 display_name = "Wheat"
-base_value = 4
 metadata/_custom_type_script = "uid://l6play54j8tb"

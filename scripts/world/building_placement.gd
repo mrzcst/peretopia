@@ -6,6 +6,7 @@ signal placement_mode_changed(active: bool)
 @onready var world: World = get_parent() as World
 
 var current_data: BuildingData = null
+var economy: EconomyManager = null
 var hovered_cell: Vector2i = Vector2i.ZERO
 var error_text: String = ""
 
@@ -35,7 +36,10 @@ func _process(_delta: float) -> void:
 
 
 func _compute_error(cell: Vector2i) -> String:
-	return world.get_placement_error(current_data, cell)
+	var err := world.get_placement_error(current_data, cell)
+	if err == "" and economy != null and not economy.can_afford(current_data.construction_cost):
+		return "Insufficient funds"
+	return err
 
 
 func _refresh() -> void:
@@ -52,7 +56,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("place_building"):
 		if error_text == "":
-			world.place_building(current_data, hovered_cell)
+			var placed := world.place_building(current_data, hovered_cell)
+			if placed != null and economy != null:
+				economy.spend(current_data.construction_cost)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("cancel_placement"):
 		cancel_placement()

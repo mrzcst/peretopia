@@ -2,10 +2,6 @@ extends Node
 
 enum ToolMode { NONE, PLANT, HARVEST, LINK }
 
-@export var farm_data: BuildingData
-@export var mill_data: BuildingData
-@export var warehouse_data: BuildingData
-
 @onready var clock: SimulationClock = $SimulationClock
 @onready var world: World = $World
 @onready var placement: BuildingPlacement = $World/BuildingPlacement
@@ -13,47 +9,83 @@ enum ToolMode { NONE, PLANT, HARVEST, LINK }
 @onready var debug_label: Label = $UI/DebugLabel
 @onready var production: ProductionManager = $ProductionManager
 @onready var transfers: TransferManager = $World/TransferManager
-
+@onready var economy: EconomyManager = $EconomyManager
+@onready var hud: Hud = $UI/HUD
 
 var current_tool: ToolMode = ToolMode.NONE
 var _last_tool_cell: Vector2i = Vector2i(-9999, -9999)
 var _link_source: Building = null
+var selected_crop_id: StringName = &"wheat"
+
 
 func _ready() -> void:
 	clock.tick.connect(farming.simulation_step)
 	clock.tick.connect(production.simulation_step)
+	clock.tick.connect(transfers.simulation_step)
+	clock.tick.connect(economy.simulation_step)
+	clock.tick.connect(_on_tick)
 	world.building_placed.connect(_on_building_placed)
 	farming.notification.connect(notify)
-	clock.tick.connect(transfers.simulation_step)
+	economy.notification.connect(notify)
+	economy.sale_completed.connect(_on_sale_completed)
+	economy.balance_changed.connect(hud.set_money)
+	placement.economy = economy
+	hud.building_selected.connect(_on_building_selected)
+	hud.speed_requested.connect(_on_speed_requested)
+	hud.build_menu(Content.buildings.values())
+	hud.set_money(economy.money)
 
 
 func notify(text: String) -> void:
-	print(text)             # Weekend 08 sends this to the HUD instead
+	hud.show_message(text)
 
 
 func _process(_delta: float) -> void:
-	debug_label.text = "Cell: %s   Tool: %s   Time: %d s" % [
-		world.grid.hovered_cell, ToolMode.keys()[current_tool], int(clock.simulation_time)]
+	debug_label.text = "Cell: %s | Tool: %s | Time: %d s | Money: %d" % [
+		world.grid.hovered_cell, ToolMode.keys()[current_tool], int(clock.simulation_time), economy.money]
 
 
 func _on_building_placed(building: Building) -> void:
 	if building.data.is_field:
 		var cells := world.get_footprint_cells(building.origin_cell, building.data.footprint)
 		farming.register_field_cells(cells)
-	production.on_building_placed(building) 
+	production.on_building_placed(building)
+	economy.on_building_placed(building)
+	if building.data.irrigation_radius > 0:
+		farming.register_irrigator(building)
+
+
+func _on_building_selected(data: BuildingData) -> void:
+	_set_tool(ToolMode.NONE)
+	placement.start_placement(data)
+
+
+func _on_speed_requested(speed: float) -> void:
+	if speed <= 0.0:
+		clock.paused = not clock.paused
+	else:
+		clock.paused = false
+		clock.speed = speed
+
+
+func _on_tick(_step: float) -> void:
+	hud.set_time(clock.simulation_time)
+
+
+func _on_sale_completed(item_id: StringName, quantity: int, revenue: int) -> void:
+	notify("Sold %d %s for %d" % [quantity, item_id, revenue])
+
+
+func _cycle_crop() -> void:
+	var ids: Array = Content.crops.keys()
+	var index := ids.find(selected_crop_id)
+	selected_crop_id = ids[(index + 1) % ids.size()]
+	notify("Selected crop: " + String(selected_crop_id))
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		_handle_tool_drag()
-	elif event.is_action_pressed("debug_select_1"):
-		_set_tool(ToolMode.NONE)
-		_start_building(farm_data)
-	elif event.is_action_pressed("debug_select_2"):
-		_set_tool(ToolMode.NONE)
-		_start_building(mill_data)
-	elif event.is_action_pressed("debug_select_3"):
-		_set_tool(ToolMode.NONE)
-		_start_building(warehouse_data)
 	elif event.is_action_pressed("tool_plant"):
 		placement.cancel_placement()
 		_set_tool(ToolMode.PLANT)
@@ -64,6 +96,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		placement.cancel_placement()
 		_link_source = null
 		_set_tool(ToolMode.LINK)
+	elif event.is_action_pressed("cycle_crop"):
+		_cycle_crop()
 	elif event.is_action_pressed("debug_step"):
 		clock.step_once()
 	elif event.is_action_pressed("debug_give_wheat"): 
@@ -92,6 +126,7 @@ func _cell_under_mouse() -> Vector2i:
 
 func _set_tool(mode: ToolMode) -> void:
 	current_tool = mode
+	hud.set_tool_name(ToolMode.keys()[mode].capitalize())
 
 
 func _start_building(data: BuildingData) -> void:
@@ -115,13 +150,15 @@ func _link_click(cell: Vector2i) -> void:
 			notify("Cannot link those buildings.")
 		_link_source = null
 
+
 func _use_tool(cell: Vector2i) -> void:
 	match current_tool:
 		ToolMode.PLANT:
-			farming.plant(cell, Content.crops[&"wheat"])
+			farming.plant(cell, Content.crops[selected_crop_id])
 		ToolMode.HARVEST:
 			var farm := world.get_building_at(cell)
 			if farm != null:
 				farming.harvest(cell, farm.output_inventory)
 		ToolMode.LINK:
 			_link_click(cell)
+		

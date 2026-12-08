@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://16erq0jbm17j"]
+
+[ext_resource type="Script" uid="uid://l6play54j8tb" path="res://scripts/data/item_data.gd" id="1_k3ndq"]
+
+[resource]
+script = ExtResource("1_k3ndq")
+id = &"sugar_beet"
+display_name = "Sugar Beet"
+base_value = 2
+metadata/_custom_type_script = "uid://l6play54j8tb"

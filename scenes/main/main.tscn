@@ -2,28 +2,33 @@
 
 [ext_resource type="PackedScene" uid="uid://6ay4kt5fle2" path="res://scenes/world/world.tscn" id="1_hyk8p"]
 [ext_resource type="Script" uid="uid://p53yfk0yk10y" path="res://scripts/main.gd" id="1_iuonh"]
-[ext_resource type="Resource" uid="uid://dca81ee3wdl6r" path="res://data/buildings/farm.tres" id="2_l3cfh"]
-[ext_resource type="Resource" uid="uid://dmf4ko3mkmndw" path="res://data/buildings/flour_mill.tres" id="3_6q06x"]
-[ext_resource type="Resource" uid="uid://b6ygr3uisxswg" path="res://data/buildings/warehouse.tres" id="4_hujxm"]
 [ext_resource type="Script" uid="uid://p3fycfy7i5g7" path="res://scripts/simulation/simulation_clock.gd" id="5_6q06x"]
+[ext_resource type="PackedScene" uid="uid://ddlm123drgea" path="res://scenes/ui/hud.tscn" id="6_b1x3f"]
 [ext_resource type="Script" uid="uid://bluumcdi4mw6d" path="res://scripts/production/production_manager.gd" id="6_ow5a4"]
+[ext_resource type="Script" uid="uid://c8lghr2v61dln" path="res://scripts/economy/economy_manager.gd" id="8_yyfjg"]
 
 [node name="Main" type="Node" unique_id=1499121579]
 script = ExtResource("1_iuonh")
-farm_data = ExtResource("2_l3cfh")
-mill_data = ExtResource("3_6q06x")
-warehouse_data = ExtResource("4_hujxm")
 
 [node name="World" parent="." unique_id=2065035090 instance=ExtResource("1_hyk8p")]
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=725588548]
 
+[node name="HUD" parent="UI" unique_id=2001815218 instance=ExtResource("6_b1x3f")]
+
 [node name="DebugLabel" type="Label" parent="UI" unique_id=417956227]
-offset_right = 40.0
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
 offset_bottom = 23.0
+grow_horizontal = 0
 
 [node name="SimulationClock" type="Node" parent="." unique_id=67754652]
 script = ExtResource("5_6q06x")
 
 [node name="ProductionManager" type="Node" parent="." unique_id=1033775438]
 script = ExtResource("6_ow5a4")
+
+[node name="EconomyManager" type="Node" parent="." unique_id=607655438]
+script = ExtResource("8_yyfjg")

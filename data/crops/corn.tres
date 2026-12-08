@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CropData" format=3 uid="uid://do72fqyv51irb"]
+
+[ext_resource type="Script" uid="uid://x6sio7nx8v5e" path="res://scripts/data/crop_data.gd" id="1_jijij"]
+
+[resource]
+script = ExtResource("1_jijij")
+id = &"corn"
+display_name = "Corn"
+growth_time_seconds = 45.0
+base_yield = 9
+water_requirement = 1.5
+harvest_item_id = &"corn"
+metadata/_custom_type_script = "uid://x6sio7nx8v5e"

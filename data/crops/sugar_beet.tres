@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CropData" format=3 uid="uid://c2ns3bxrykjkl"]
+
+[ext_resource type="Script" uid="uid://x6sio7nx8v5e" path="res://scripts/data/crop_data.gd" id="1_3cg2y"]
+
+[resource]
+script = ExtResource("1_3cg2y")
+id = &"sugar_beet"
+display_name = "Sugar beet"
+growth_time_seconds = 60.0
+base_yield = 12
+water_requirement = 2.0
+nutrient_requirement = 1.5
+harvest_item_id = &"sugar_beet"
+metadata/_custom_type_script = "uid://x6sio7nx8v5e"
