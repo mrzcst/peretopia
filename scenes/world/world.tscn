@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://6ay4kt5fle2"]
+
+[ext_resource type="Script" uid="uid://d1l82bgujv8wj" path="res://scripts/world/world.gd" id="1_1fp7r"]
+[ext_resource type="Script" uid="uid://be0fw4820h2hc" path="res://scripts/world/world_camera.gd" id="1_nnsk1"]
+[ext_resource type="Script" uid="uid://cx8kkj4ehlja5" path="res://scripts/world/world_grid.gd" id="1_sl2e5"]
+[ext_resource type="Script" uid="uid://cyr6vrjydm4mh" path="res://scripts/world/building_placement.gd" id="3_6m72w"]
+
+[node name="World" type="Node2D" unique_id=2065035090]
+script = ExtResource("1_1fp7r")
+
+[node name="WorldGrid" type="Node2D" parent="." unique_id=1582202975]
+script = ExtResource("1_sl2e5")
+
+[node name="BuildingLayer" type="Node2D" parent="." unique_id=956845453]
+
+[node name="BuildingPlacement" type="Node2D" parent="." unique_id=953016319]
+script = ExtResource("3_6m72w")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1576018697]
+position = Vector2(1024, 1024)
+script = ExtResource("1_nnsk1")

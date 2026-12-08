@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://dmf4ko3mkmndw"]
+
+[ext_resource type="Script" uid="uid://nnq1pjda5ksa" path="res://scripts/data/building_data.gd" id="1_jko4k"]
+[ext_resource type="PackedScene" uid="uid://dva2tuu7xrtj7" path="res://scenes/buildings/mill.tscn" id="1_no6uy"]
+
+[resource]
+script = ExtResource("1_jko4k")
+id = &"flour_mill"
+display_name = "Flour Mill"
+footprint = Vector2i(3, 2)
+construction_cost = 150
+scene = ExtResource("1_no6uy")
+color = Color(0.9276458, 0.8610834, 0.7999549, 1)
+metadata/_custom_type_script = "uid://nnq1pjda5ksa"

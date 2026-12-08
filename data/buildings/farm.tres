@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://dca81ee3wdl6r"]
+
+[ext_resource type="PackedScene" uid="uid://bcutg6jqyw3yi" path="res://scenes/buildings/farm.tscn" id="1_15jll"]
+[ext_resource type="Script" uid="uid://nnq1pjda5ksa" path="res://scripts/data/building_data.gd" id="1_tbikg"]
+
+[resource]
+script = ExtResource("1_tbikg")
+id = &"farm"
+display_name = "Farm"
+footprint = Vector2i(4, 4)
+construction_cost = 50
+scene = ExtResource("1_15jll")
+metadata/_custom_type_script = "uid://nnq1pjda5ksa"
