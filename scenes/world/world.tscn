@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cpratxm34cjol" path="res://assets/tilesets/placeholder_tiles.png" id="2_v5dby"]
 [ext_resource type="Script" uid="uid://cyr6vrjydm4mh" path="res://scripts/world/building_placement.gd" id="3_6m72w"]
 [ext_resource type="Script" uid="uid://ddua80nemsh4u" path="res://scripts/farming/farming_manager.gd" id="4_t5ptc"]
+[ext_resource type="Script" uid="uid://bbpdt5scd1lfl" path="res://scripts/logistics/transfer_manager.gd" id="5_bq33v"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t5ptc"]
 texture = ExtResource("2_v5dby")
@@ -42,6 +43,9 @@ draw_ground_fill = false
 
 [node name="FarmingManager" type="Node2D" parent="." unique_id=382237019]
 script = ExtResource("4_t5ptc")
+
+[node name="TransferManager" type="Node2D" parent="." unique_id=52880930]
+script = ExtResource("5_bq33v")
 
 [node name="BuildingPlacement" type="Node2D" parent="." unique_id=953016319]
 script = ExtResource("3_6m72w")

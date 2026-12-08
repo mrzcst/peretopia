@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://b6ygr3uisxswg"]
+
+[ext_resource type="Script" uid="uid://nnq1pjda5ksa" path="res://scripts/data/building_data.gd" id="1_bgv4t"]
+[ext_resource type="PackedScene" uid="uid://ct5onbtynhjqk" path="res://scenes/buildings/warehouse.tscn" id="1_qj2nf"]
+
+[resource]
+script = ExtResource("1_bgv4t")
+id = &"warehouse"
+display_name = "Warehouse"
+footprint = Vector2i(3, 3)
+construction_cost = 100
+scene = ExtResource("1_qj2nf")
+color = Color(0.2749921, 0.27314168, 0.23377627, 1)
+accepted_items = Array[StringName]([&"flour"])
+sells_items = true
+input_capacity = 500
+metadata/_custom_type_script = "uid://nnq1pjda5ksa"

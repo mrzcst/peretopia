@@ -72,3 +72,16 @@ What is broken / unfinished:
 	- No Bugs
 Next step (one sentence): Start the W6
 Commit: W5 was completed with no visible problems
+
+
+## 08/12/2026 - W6.SessionsFinished
+Worked on:
+- Creating automation
+- New buildiing (warehouse) added
+- Buildings can be linked to send products one to another
+What works: 
+	- After a quick test, everything seems to be normal
+What is broken / unfinished:
+	- No Bugs
+Next step (one sentence): Start the W7
+Commit: W6 was completed with no visible problems
