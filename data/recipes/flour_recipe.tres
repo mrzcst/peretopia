@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://c3tq1lcme8wvx"]
+
+[ext_resource type="Script" uid="uid://c3xmg5vlgn68r" path="res://scripts/data/recipe_data.gd" id="1_pr8qn"]
+
+[resource]
+script = ExtResource("1_pr8qn")
+id = &"flour"
+inputs = Dictionary[StringName, int]({
+&"wheat": 3
+})
+outputs = Dictionary[StringName, int]({
+&"flour": 2
+})
+metadata/_custom_type_script = "uid://c3xmg5vlgn68r"

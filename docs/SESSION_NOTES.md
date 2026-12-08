@@ -60,3 +60,15 @@ What is broken / unfinished:
 	- No Bugs
 Next step (one sentence): Start the W5
 Commit: W4 was completed with no visible problems
+
+## 08/12/2026 - W5.SessionsFinished
+Worked on:
+- Created the first recipe
+- Created production manager
+- Now the mill works with a 3:2 ratio recipe
+What works: 
+	- After a quick test, everything seems to be normal
+What is broken / unfinished:
+	- No Bugs
+Next step (one sentence): Start the W6
+Commit: W5 was completed with no visible problems

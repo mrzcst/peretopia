@@ -11,4 +11,6 @@ footprint = Vector2i(3, 2)
 construction_cost = 150
 scene = ExtResource("1_no6uy")
 color = Color(0.9276458, 0.8610834, 0.7999549, 1)
+recipe_id = &"flour"
+accepted_items = Array[StringName]([&"wheat"])
 metadata/_custom_type_script = "uid://nnq1pjda5ksa"

@@ -10,6 +10,7 @@ enum ToolMode { NONE, PLANT, HARVEST }
 @onready var placement: BuildingPlacement = $World/BuildingPlacement
 @onready var farming: FarmingManager = $World/FarmingManager
 @onready var debug_label: Label = $UI/DebugLabel
+@onready var production: ProductionManager = $ProductionManager
 
 var current_tool: ToolMode = ToolMode.NONE
 var _last_tool_cell: Vector2i = Vector2i(-9999, -9999)
@@ -17,6 +18,7 @@ var _last_tool_cell: Vector2i = Vector2i(-9999, -9999)
 
 func _ready() -> void:
 	clock.tick.connect(farming.simulation_step)
+	clock.tick.connect(production.simulation_step)
 	world.building_placed.connect(_on_building_placed)
 	farming.notification.connect(notify)
 
@@ -34,7 +36,7 @@ func _on_building_placed(building: Building) -> void:
 	if building.data.is_field:
 		var cells := world.get_footprint_cells(building.origin_cell, building.data.footprint)
 		farming.register_field_cells(cells)
-
+	production.on_building_placed(building) 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -53,6 +55,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_set_tool(ToolMode.HARVEST)
 	elif event.is_action_pressed("debug_step"):
 		clock.step_once()
+	elif event.is_action_pressed("debug_give_wheat"): 
+		var target := world.get_building_at(_cell_under_mouse())
+		if target != null:
+			target.input_inventory.add(&"wheat", 6)
 	elif event.is_action_pressed("cancel_placement"):
 		_set_tool(ToolMode.NONE)
 	elif event.is_action_pressed("place_building") and current_tool != ToolMode.NONE:

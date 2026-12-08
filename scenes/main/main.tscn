@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://dca81ee3wdl6r" path="res://data/buildings/farm.tres" id="2_l3cfh"]
 [ext_resource type="Resource" uid="uid://dmf4ko3mkmndw" path="res://data/buildings/flour_mill.tres" id="3_6q06x"]
 [ext_resource type="Script" uid="uid://p3fycfy7i5g7" path="res://scripts/simulation/simulation_clock.gd" id="5_6q06x"]
+[ext_resource type="Script" uid="uid://bluumcdi4mw6d" path="res://scripts/production/production_manager.gd" id="6_ow5a4"]
 
 [node name="Main" type="Node" unique_id=1499121579]
 script = ExtResource("1_iuonh")
@@ -21,3 +22,6 @@ offset_bottom = 23.0
 
 [node name="SimulationClock" type="Node" parent="." unique_id=67754652]
 script = ExtResource("5_6q06x")
+
+[node name="ProductionManager" type="Node" parent="." unique_id=1033775438]
+script = ExtResource("6_ow5a4")
