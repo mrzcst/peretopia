@@ -89,4 +89,6 @@ func _use_tool(cell: Vector2i) -> void:
 		ToolMode.PLANT:
 			farming.plant(cell, Content.crops[&"wheat"])
 		ToolMode.HARVEST:
-			farming.harvest(cell)
+			var farm := world.get_building_at(cell)
+			if farm != null:
+				farming.harvest(cell, farm.output_inventory)

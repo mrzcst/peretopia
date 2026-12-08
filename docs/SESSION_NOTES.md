@@ -48,3 +48,15 @@ What is broken / unfinished:
 	- No Bugs
 Next step (one sentence): Start the W4
 Commit: W3 was completed with no visible problems
+
+## 08/12/2026 - W4.SessionsFinished
+Worked on:
+- Created the inventory logic
+- Created some regression tests
+- Created farm inventory, max 100 items
+What works: 
+	- After a quick test, everything seems to be normal
+What is broken / unfinished:
+	- No Bugs
+Next step (one sentence): Start the W5
+Commit: W4 was completed with no visible problems

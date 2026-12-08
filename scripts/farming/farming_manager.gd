@@ -54,10 +54,10 @@ func advance_crop(state: CropState, crop: CropData, delta_seconds: float) -> voi
 func calculate_yield(crop: CropData, soil_factor: float, fertilizer_factor: float) -> int:
 	var raw_yield := crop.base_yield * soil_factor * fertilizer_factor
 	return maxi(0, roundi(raw_yield))
+	
 
-
-# Weekend 04 changes this so the harvest goes into an inventory.
-func harvest(cell: Vector2i) -> int:
+# Returns the amount harvested. Does nothing if the output inventory cannot take it.
+func harvest(cell: Vector2i, output: Inventory) -> int:
 	if not fields.has(cell):
 		return 0
 	var state: CropState = fields[cell]
@@ -65,9 +65,11 @@ func harvest(cell: Vector2i) -> int:
 		return 0
 	var crop: CropData = Content.crops[state.crop_id]
 	var amount := calculate_yield(crop, state.soil_quality, state.nutrients)
+	if amount > 0 and not output.add(crop.harvest_item_id, amount):
+		notification.emit("Farm storage is full.")
+		return 0
 	state.reset_crop()
 	queue_redraw()
-	notification.emit("Harvested %d %s" % [amount, crop.harvest_item_id])
 	return amount
 
 
