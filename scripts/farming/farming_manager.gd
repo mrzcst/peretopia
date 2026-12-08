@@ -1,0 +1,89 @@
+class_name FarmingManager
+extends Node2D
+
+signal notification(text: String)
+
+const INSET: float = 2.0
+
+var fields: Dictionary = {}          # Vector2i cell -> CropState
+
+
+func register_field_cells(cells: Array[Vector2i]) -> void:
+	for cell in cells:
+		if not fields.has(cell):
+			fields[cell] = CropState.new()
+	queue_redraw()
+
+
+func plant(cell: Vector2i, crop: CropData) -> bool:
+	if crop == null or not fields.has(cell):
+		notification.emit("You can only plant inside a farm.")
+		return false
+	var state: CropState = fields[cell]
+	if not state.is_empty():
+		return false
+	state.crop_id = crop.id
+	state.growth_progress = 0.0
+	queue_redraw()
+	return true
+
+
+# Called once per simulation tick (not per frame).
+func simulation_step(delta: float) -> void:
+	var changed := false
+	for cell: Vector2i in fields:
+		var state: CropState = fields[cell]
+		if state.is_empty() or state.is_mature():
+			continue
+		advance_crop(state, Content.crops[state.crop_id], delta)
+		changed = true
+	if changed:
+		queue_redraw()
+
+
+func advance_crop(state: CropState, crop: CropData, delta_seconds: float) -> void:
+	if state.is_mature():
+		return
+	var water_factor := 1.0 if state.moisture > 0.0 else 0.5
+	var soil_factor := maxf(0.25, state.soil_quality)
+	var growth_rate := water_factor * soil_factor
+	state.growth_progress += (delta_seconds / crop.growth_time_seconds) * growth_rate
+	state.growth_progress = minf(state.growth_progress, 1.0)
+
+
+func calculate_yield(crop: CropData, soil_factor: float, fertilizer_factor: float) -> int:
+	var raw_yield := crop.base_yield * soil_factor * fertilizer_factor
+	return maxi(0, roundi(raw_yield))
+
+
+# Weekend 04 changes this so the harvest goes into an inventory.
+func harvest(cell: Vector2i) -> int:
+	if not fields.has(cell):
+		return 0
+	var state: CropState = fields[cell]
+	if not state.is_mature():
+		return 0
+	var crop: CropData = Content.crops[state.crop_id]
+	var amount := calculate_yield(crop, state.soil_quality, state.nutrients)
+	state.reset_crop()
+	queue_redraw()
+	notification.emit("Harvested %d %s" % [amount, crop.harvest_item_id])
+	return amount
+
+
+func _draw() -> void:
+	var cell_px := Vector2(WorldGrid.CELL_SIZE)
+	for cell: Vector2i in fields:
+		var state: CropState = fields[cell]
+		var top_left := Vector2(cell * WorldGrid.CELL_SIZE) + Vector2(INSET, INSET)
+		var rect := Rect2(top_left, cell_px - Vector2(INSET, INSET) * 2.0)
+		draw_rect(rect, _color_for(state))
+
+
+func _color_for(state: CropState) -> Color:
+	var soil := Color(0.45, 0.30, 0.15)
+	if state.is_empty():
+		return soil
+	if state.is_mature():
+		return Color(0.95, 0.80, 0.20)
+	return soil.lerp(Color(0.25, 0.65, 0.20), state.growth_progress)

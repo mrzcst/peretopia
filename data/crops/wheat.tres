@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CropData" format=3 uid="uid://cnerkx7bdqrvv"]
+
+[ext_resource type="Script" uid="uid://x6sio7nx8v5e" path="res://scripts/data/crop_data.gd" id="1_pig2s"]
+
+[resource]
+script = ExtResource("1_pig2s")
+id = &"wheat"
+display_name = "Wheat"
+harvest_item_id = &"wheat"
+metadata/_custom_type_script = "uid://x6sio7nx8v5e"

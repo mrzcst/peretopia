@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://be6h4jvjlavrv"]
+
+[ext_resource type="Script" uid="uid://l6play54j8tb" path="res://scripts/data/item_data.gd" id="1_11lrc"]
+
+[resource]
+script = ExtResource("1_11lrc")
+id = &"wheat"
+display_name = "Wheat"
+base_value = 4
+metadata/_custom_type_script = "uid://l6play54j8tb"

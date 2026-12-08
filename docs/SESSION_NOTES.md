@@ -34,4 +34,17 @@ What works:
 What is broken / unfinished:
 	- No Bugs
 Next step (one sentence): Start the W3
-Commit: W1 was completed with no visible problems
+Commit: W2 was completed with no visible problems
+
+## 08/12/2026 - W3.SessionsFinished
+Worked on:
+- Created world clock and ticks (1 tick = 1 sec)
+- Created crop and items data
+- Created wheat and flour resources
+- Created a plantable and harvestable farm 
+What works: 
+	- After a quick test, everything seems to be normal
+What is broken / unfinished:
+	- No Bugs
+Next step (one sentence): Start the W4
+Commit: W3 was completed with no visible problems
