@@ -5,9 +5,30 @@ signal building_placed(building: Building)
 
 @onready var grid: WorldGrid = $WorldGrid
 @onready var building_layer: Node2D = $BuildingLayer
+@onready var ground: TileMapLayer = $GroundLayer
 
 var occupied_cells: Dictionary = {}     # Vector2i cell -> Building
 var next_building_number: int = 1
+
+
+func _ready() -> void:
+	_fill_empty_ground()
+
+
+# Every cell without a painted tile becomes grass (atlas source 0, tile at 0,0).
+func _fill_empty_ground() -> void:
+	for y in range(grid.map_size.y):
+		for x in range(grid.map_size.x):
+			var cell := Vector2i(x, y)
+			if ground.get_cell_source_id(cell) == -1:
+				ground.set_cell(cell, 0, Vector2i(0, 0))
+
+
+func cell_has_flag(cell: Vector2i, flag: String) -> bool:
+	var tile_data := ground.get_cell_tile_data(cell)
+	if tile_data == null:
+		return false
+	return bool (tile_data.get_custom_data(flag))
 
 
 func get_footprint_cells(origin: Vector2i, size: Vector2i) -> Array[Vector2i]:
@@ -29,6 +50,10 @@ func get_placement_error(data: BuildingData, origin: Vector2i) -> String:
 			return "Outside map"
 		if occupied_cells.has(cell):
 			return "Occupied"
+		if not cell_has_flag(cell, "buildable"):
+			return "Wrong terrain"
+		if data.needs_fieldable_soil and not cell_has_flag(cell, "fieldable"):
+			return "Need fertile soil"
 	return ""
 
 

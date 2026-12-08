@@ -10,4 +10,6 @@ display_name = "Farm"
 footprint = Vector2i(4, 4)
 construction_cost = 50
 scene = ExtResource("1_15jll")
+needs_fieldable_soil = true
+is_field = true
 metadata/_custom_type_script = "uid://nnq1pjda5ksa"
