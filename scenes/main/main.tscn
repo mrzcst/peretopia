@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://p3fycfy7i5g7" path="res://scripts/simulation/simulation_clock.gd" id="5_6q06x"]
 [ext_resource type="PackedScene" uid="uid://ddlm123drgea" path="res://scenes/ui/hud.tscn" id="6_b1x3f"]
 [ext_resource type="Script" uid="uid://bluumcdi4mw6d" path="res://scripts/production/production_manager.gd" id="6_ow5a4"]
+[ext_resource type="Script" uid="uid://cv7ulcyeka1fx" path="res://scripts/persistence/save_manager.gd" id="7_hujxm"]
 [ext_resource type="Script" uid="uid://c8lghr2v61dln" path="res://scripts/economy/economy_manager.gd" id="8_yyfjg"]
 
 [node name="Main" type="Node" unique_id=1499121579]
@@ -32,3 +33,6 @@ script = ExtResource("6_ow5a4")
 
 [node name="EconomyManager" type="Node" parent="." unique_id=607655438]
 script = ExtResource("8_yyfjg")
+
+[node name="SaveManager" type="Node" parent="." unique_id=424960914]
+script = ExtResource("7_hujxm")

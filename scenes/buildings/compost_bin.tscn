@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cdd1x2jnxkcf8"]
+
+[ext_resource type="PackedScene" uid="uid://nnlwshn6kk81" path="res://scenes/buildings/building_base.tscn" id="1_1nvvf"]
+
+[node name="Building" unique_id=255602330 instance=ExtResource("1_1nvvf")]

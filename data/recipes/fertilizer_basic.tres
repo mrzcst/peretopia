@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://lvlqnpgppmxi"]
+
+[ext_resource type="Script" uid="uid://c3xmg5vlgn68r" path="res://scripts/data/recipe_data.gd" id="1_f5kii"]
+
+[resource]
+script = ExtResource("1_f5kii")
+id = &"fertilizer_basic"
+inputs = Dictionary[StringName, int]({
+&"minerals": 2,
+&"organic_waste": 1
+})
+outputs = Dictionary[StringName, int]({
+&"fertilizer_basic": 2
+})
+processing_time = 10.0
+metadata/_custom_type_script = "uid://c3xmg5vlgn68r"

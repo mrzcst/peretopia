@@ -1,6 +1,6 @@
 extends Node
 
-enum ToolMode { NONE, PLANT, HARVEST, LINK }
+enum ToolMode { NONE, PLANT, HARVEST, LINK, FERTILIZE }
 
 @onready var clock: SimulationClock = $SimulationClock
 @onready var world: World = $World
@@ -11,6 +11,8 @@ enum ToolMode { NONE, PLANT, HARVEST, LINK }
 @onready var transfers: TransferManager = $World/TransferManager
 @onready var economy: EconomyManager = $EconomyManager
 @onready var hud: Hud = $UI/HUD
+@onready var save_manager: SaveManager = $SaveManager
+
 
 var current_tool: ToolMode = ToolMode.NONE
 var _last_tool_cell: Vector2i = Vector2i(-9999, -9999)
@@ -34,6 +36,8 @@ func _ready() -> void:
 	hud.speed_requested.connect(_on_speed_requested)
 	hud.build_menu(Content.buildings.values())
 	hud.set_money(economy.money)
+	hud.set_tool_name("None")
+	save_manager.setup(clock, world, farming, production, transfers, economy)
 
 
 func notify(text: String) -> void:
@@ -41,18 +45,17 @@ func notify(text: String) -> void:
 
 
 func _process(_delta: float) -> void:
-	debug_label.text = "Cell: %s | Tool: %s | Time: %d s | Money: %d" % [
-		world.grid.hovered_cell, ToolMode.keys()[current_tool], int(clock.simulation_time), economy.money]
+	debug_label.text = "Cell: %s Crop: %s" % [world.grid.hovered_cell, selected_crop_id]
 
 
 func _on_building_placed(building: Building) -> void:
 	if building.data.is_field:
 		var cells := world.get_footprint_cells(building.origin_cell, building.data.footprint)
 		farming.register_field_cells(cells)
-	production.on_building_placed(building)
-	economy.on_building_placed(building)
 	if building.data.irrigation_radius > 0:
 		farming.register_irrigator(building)
+	production.on_building_placed(building)
+	economy.on_building_placed(building)
 
 
 func _on_building_selected(data: BuildingData) -> void:
@@ -92,6 +95,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("tool_harvest"):
 		placement.cancel_placement()
 		_set_tool(ToolMode.HARVEST)
+	elif event.is_action_pressed("tool_fertilize"):
+		placement.cancel_placement()
+		_set_tool(ToolMode.FERTILIZE)
 	elif event.is_action_pressed("tool_link"):
 		placement.cancel_placement()
 		_link_source = null
@@ -104,11 +110,26 @@ func _unhandled_input(event: InputEvent) -> void:
 		var target := world.get_building_at(_cell_under_mouse())
 		if target != null:
 			target.input_inventory.add(&"wheat", 6)
+	elif event.is_action_pressed("save_game"):
+		notify("Game saved." if save_manager.save_game() else "Save failed.")
+	elif event.is_action_pressed("load_game"):
+		_load()
 	elif event.is_action_pressed("cancel_placement"):
 		_set_tool(ToolMode.NONE)
 	elif event.is_action_pressed("place_building") and current_tool != ToolMode.NONE:
 		_last_tool_cell = _cell_under_mouse()
 		_use_tool(_last_tool_cell)
+
+
+func _load() -> void:
+	placement.cancel_placement()
+	_set_tool(ToolMode.NONE)
+	if save_manager.load_game():
+		hud.set_money(economy.money)
+		hud.set_time(clock.simulation_time)
+		notify("Game loaded.")
+	else:
+		notify("Load failed.")
 
 
 func _handle_tool_drag() -> void:
@@ -159,6 +180,9 @@ func _use_tool(cell: Vector2i) -> void:
 			var farm := world.get_building_at(cell)
 			if farm != null:
 				farming.harvest(cell, farm.output_inventory)
+		ToolMode.FERTILIZE:
+			var farm := world.get_building_at(cell)
+			if farm != null:
+				farming.fertilize(cell, farm.input_invertory)
 		ToolMode.LINK:
 			_link_click(cell)
-		

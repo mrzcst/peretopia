@@ -19,3 +19,6 @@ extends Resource
 @export var input_capacity: int = 100
 @export var output_capacity: int = 100
 @export var irrigation_radius: int = 0 # >0 makes this building a water source
+@export var extracts_item: StringName = &""
+@export var extract_amount: int = 1 # per simulation step
+@export var required_resource: StringName = &""

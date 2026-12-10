@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cdfhtumwvmu2o"]
+
+[ext_resource type="Script" uid="uid://l6play54j8tb" path="res://scripts/data/item_data.gd" id="1_xxbv2"]
+
+[resource]
+script = ExtResource("1_xxbv2")
+id = &"fertilizer_basic"
+display_name = "Fertilizer I"
+base_value = 3
+metadata/_custom_type_script = "uid://l6play54j8tb"

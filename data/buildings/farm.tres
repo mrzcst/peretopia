@@ -13,4 +13,5 @@ scene = ExtResource("1_15jll")
 color = Color(0.5745097, 0.8074015, 0.5108526, 1)
 needs_fieldable_soil = true
 is_field = true
+accepted_items = Array[StringName]([&"fertilizer_basic", &"organic_waste"])
 metadata/_custom_type_script = "uid://nnq1pjda5ksa"

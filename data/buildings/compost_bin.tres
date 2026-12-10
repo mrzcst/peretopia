@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://clcxuya3b1diy"]
+
+[ext_resource type="Script" uid="uid://nnq1pjda5ksa" path="res://scripts/data/building_data.gd" id="1_q5k5k"]
+[ext_resource type="PackedScene" uid="uid://cdd1x2jnxkcf8" path="res://scenes/buildings/compost_bin.tscn" id="1_wvl23"]
+
+[resource]
+script = ExtResource("1_q5k5k")
+id = &"compost_bin"
+display_name = "Compost Bin"
+construction_cost = 60
+scene = ExtResource("1_wvl23")
+color = Color(0.36330733, 0.31430352, 0.05395259, 1)
+recipe_id = &"compost"
+accepted_items = Array[StringName]([&"wheat"])
+metadata/_custom_type_script = "uid://nnq1pjda5ksa"

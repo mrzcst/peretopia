@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://dntb7rwmvt24b"]
+
+[ext_resource type="Script" uid="uid://nnq1pjda5ksa" path="res://scripts/data/building_data.gd" id="1_bh73m"]
+[ext_resource type="PackedScene" uid="uid://clxhirkfgdgy8" path="res://scenes/buildings/fertilizer_plant.tscn" id="1_hdyrh"]
+
+[resource]
+script = ExtResource("1_bh73m")
+id = &"fertilzer_plant"
+display_name = "Fertilizer Plant"
+footprint = Vector2i(3, 3)
+construction_cost = 200
+scene = ExtResource("1_hdyrh")
+color = Color(0.58156425, 0.649916, 0.11080661, 1)
+recipe_id = &"fertilizer_basic"
+accepted_items = Array[StringName]([&"minerals", &"organic_waste"])
+metadata/_custom_type_script = "uid://nnq1pjda5ksa"

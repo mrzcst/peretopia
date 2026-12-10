@@ -5,6 +5,7 @@ signal notification(text: String)
 
 const INSET: float = 2.0
 const MOISTURE_DECAY: float = 0.01
+const MAX_NUTRIENTS: float = 1.5
 
 var irrigators: Array[Building] = []
 var fields: Dictionary = {}          # Vector2i cell -> CropState
@@ -85,14 +86,61 @@ func harvest(cell: Vector2i, output: Inventory) -> int:
 	if amount > 0 and not output.add(crop.harvest_item_id, amount):
 		notification.emit("Farm storage is full.")
 		return 0
+	state.nutrients = maxf(0.2, state.nutrients - 0.15 * crop.nutrient_requirement)
 	state.reset_crop()
 	queue_redraw()
+	notification.emit("Harvested %d %s (soil nutrients now %d%%)" % [
+		amount, crop.harvest_item_id, roundi(state.nutrients * 100.0)])
 	return amount
+
+
+func fertilize(cell: Vector2i, supply: Inventory) -> bool:
+	if not fields.has(cell):
+		return false
+	var state: CropState = fields[cell]
+	if state.nutrients >= MAX_NUTRIENTS:
+		notification.emit("This soil is already rich.")
+		return false
+	if not supply.remove(&"fertilizer_basic", 1):
+		notification.emit("No fertilizer in this farm's storage.")
+		return false
+	state.nutrients = minf(MAX_NUTRIENTS, state.nutrients + 0.5)
+	queue_redraw()
+	return true
 
 
 func clear() -> void:
 	fields.clear()
 	irrigators.clear()
+	queue_redraw()
+
+
+func get_field_save_data() -> Array:
+	var result: Array = []
+	for cell: Vector2i in fields:
+		var state: CropState = fields[cell]
+		result.append({
+			"cell_x": cell.x, "cell_y": cell.y,
+			"crop_id": String(state.crop_id),
+			"growth_progress": state.growth_progress,
+			"soil_quality": state.soil_quality,
+			"moisture": state.moisture,
+			"nutrients": state.nutrients,
+		})
+	return result
+
+
+func load_field_save_data(entries: Array) -> void:
+	for raw in entries:
+		var entry: Dictionary = raw
+		var cell := Vector2i(int(entry["cell_x"]), int(entry["cell_y"]))
+		var state := CropState.new()
+		state.crop_id = StringName(entry.get("crop_id", ""))
+		state.growth_progress = float(entry.get("growth_progress", 0.0))
+		state.soil_quality = float(entry.get("soil_quality", 1.0))
+		state.moisture = float(entry.get("moisture", 1.0))
+		state.nutrients = float(entry.get("nutrients", 1.0))
+		fields[cell] = state
 	queue_redraw()
 
 

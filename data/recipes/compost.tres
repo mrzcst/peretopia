@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://cdwxvx68u1nmv"]
+
+[ext_resource type="Script" uid="uid://c3xmg5vlgn68r" path="res://scripts/data/recipe_data.gd" id="1_ru2qr"]
+
+[resource]
+script = ExtResource("1_ru2qr")
+id = &"compost"
+inputs = Dictionary[StringName, int]({
+&"wheat": 4
+})
+outputs = Dictionary[StringName, int]({
+&"organic_waste": 2
+})
+processing_time = 6.0
+metadata/_custom_type_script = "uid://c3xmg5vlgn68r"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://buj51j1kf25ee"]
+
+[ext_resource type="Script" uid="uid://nnq1pjda5ksa" path="res://scripts/data/building_data.gd" id="1_4rqex"]
+[ext_resource type="PackedScene" uid="uid://bfcvnwo4djq2y" path="res://scenes/buildings/mineral_extractor.tscn" id="1_8ktjt"]
+
+[resource]
+script = ExtResource("1_4rqex")
+id = &"mineral_extractor"
+display_name = "Mineral Extractor"
+construction_cost = 120
+scene = ExtResource("1_8ktjt")
+color = Color(0.963605, 0.6715109, 0.7975599, 1)
+extracts_item = &"minerals"
+required_resource = &"minerals"
+metadata/_custom_type_script = "uid://nnq1pjda5ksa"

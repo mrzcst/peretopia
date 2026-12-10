@@ -2,9 +2,13 @@ class_name ProductionManager
 extends Node
 
 var machines: Array[MachineState] = []
+var extractors: Array[Building] = []
 
 
 func on_building_placed(building: Building) -> void:
+	if building.data.extracts_item != &"":
+		extractors.append(building)
+		return
 	if building.data.recipe_id == &"":
 		return
 	var recipe: RecipeData = Content.recipes.get(building.data.recipe_id)
@@ -17,7 +21,10 @@ func on_building_placed(building: Building) -> void:
 func simulation_step(delta: float) -> void:
 	for machine in machines:
 		machine.step(delta)
-
+	for extractor in extractors:
+		var ok := extractor.output_inventory.add(extractor.data.extracts_item,
+		extractor.data.extract_amount)
+		extractor.set_visual_state(Color(0.2, 0.9, 0.2) if ok else Color(0.95, 0.25, 0.2), -1.0)
 
 func get_machine(building: Building) -> MachineState:
 	for machine in machines:
@@ -28,3 +35,4 @@ func get_machine(building: Building) -> MachineState:
 
 func clear() -> void:
 	machines.clear()
+	extractors.clear()

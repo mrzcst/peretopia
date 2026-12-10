@@ -9,7 +9,7 @@ What is broken / unfinished:
 Next step (one sentence): Finish W1
 Commit: I just started the project and completed the W1.S1
 
-## 08/12/2026 - W1-W8.SessionsFinished
+## 08/12/2026 - W1-W9.SessionsFinished
 Worked on:
 - World Scenes and cameras
 - Created the grid 
@@ -45,5 +45,18 @@ What works:
 	- After a quick test, everything seems to be normal
 What is broken / unfinished:
 	- No Bugs
-Next step (one sentence): Continue with W9
-Commit: W8 was completed with no visible problems
+Next step (one sentence): Continue with W10
+Commit: W9 was completed with no visible problems
+
+## 10/12/2026 - W10-W12.SessionsFinished (W11 Skipped)
+Worked on:
+- Fertilizer and mineral mining added
+- New buildings added (Mineral Miner, Compost Bin, Fertilizer Plant)
+- Farms now use fertilizer ]
+- W11 was skipped, we don't need fluctuating market for now
+What works: 
+- Almost everything is fine
+What is broken / unfinished:
+- The fertilization percentage seems to stay on the same level if there is fertilizer when it should go up to 100%
+Next step (one sentence): Create a new to do list, remove useless things, add usefull things and a point to the game
+Commit: !!! W12 was completed !!!
