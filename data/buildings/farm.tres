@@ -1,7 +1,23 @@
 [gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://dca81ee3wdl6r"]
 
-[ext_resource type="PackedScene" uid="uid://bcutg6jqyw3yi" path="res://scenes/buildings/farm.tscn" id="1_15jll"]
+[ext_resource type="PackedScene" uid="uid://nnlwshn6kk81" path="res://scenes/buildings/building_base.tscn" id="1_15jll"]
 [ext_resource type="Script" uid="uid://nnq1pjda5ksa" path="res://scripts/data/building_data.gd" id="1_tbikg"]
+
+[sub_resource type="PackedScene" id="PackedScene_tigsq"]
+_bundled = {
+"base_scene": 0,
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [],
+"names": PackedStringArray("Building"),
+"node_count": 1,
+"node_ids": PackedInt32Array(255602330),
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 2147483647, 0, -1, 0, 0),
+"variants": [ExtResource("1_15jll")],
+"version": 3
+}
 
 [resource]
 script = ExtResource("1_tbikg")
@@ -9,7 +25,8 @@ id = &"farm"
 display_name = "Farm"
 footprint = Vector2i(4, 4)
 construction_cost = 50
-scene = ExtResource("1_15jll")
+category = &"legacy"
+scene = SubResource("PackedScene_tigsq")
 color = Color(0.5745097, 0.8074015, 0.5108526, 1)
 needs_fieldable_soil = true
 is_field = true

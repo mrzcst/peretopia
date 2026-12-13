@@ -1,10 +1,11 @@
 class_name SaveManager
 extends Node
+## REPLACES the Weekend 12 SaveManager. Save version 2 = Farming 2.0 (HQs and field records).
 
 const SAVE_PATH := "user://savegame.json"
 const TEMP_PATH := "user://savegame.tmp"
 const BACKUP_PATH := "user://savegame.bak"
-const SAVE_VERSION: int = 1
+const SAVE_VERSION: int = 2
 
 var _clock: SimulationClock
 var _world: World
@@ -12,17 +13,19 @@ var _farming: FarmingManager
 var _production: ProductionManager
 var _transfers: TransferManager
 var _economy: EconomyManager
+var _hq: FarmHQManager
 
 
 func setup(clock: SimulationClock, world: World, farming: FarmingManager,
 		production: ProductionManager, transfers: TransferManager,
-		economy: EconomyManager) -> void:
+		economy: EconomyManager, hq_manager: FarmHQManager) -> void:
 	_clock = clock
 	_world = world
 	_farming = farming
 	_production = production
 	_transfers = transfers
 	_economy = economy
+	_hq = hq_manager
 
 
 func save_game() -> bool:
@@ -52,16 +55,14 @@ func load_game() -> bool:
 		return false
 	var data: Dictionary = json.data
 	var version := int(data.get("save_version", 0))
-	if version < 1 or version > SAVE_VERSION:
-		push_error("Unsupported save version: %d" % version)
+	if version < SAVE_VERSION:
+		push_error("This save was made before Farming 2.0 and cannot be loaded.")
 		return false
-	data = _migrate(data, version)
+	if version > SAVE_VERSION:
+		push_error("This save is from a newer game version (%d)." % version)
+		return false
 	_restore(data)
 	return true
-
-
-func _migrate(data: Dictionary, _from_version: int) -> Dictionary:
-	return data                 # future save versions get their conversion steps here
 
 
 func _collect() -> Dictionary:
@@ -92,18 +93,20 @@ func _collect() -> Dictionary:
 		"next_building_number": _world.next_building_number,
 		"player": {"money": _economy.money},
 		"buildings": buildings,
-		"fields": _farming.get_field_save_data(),
+		"farming": _farming.get_save_data(),
+		"hq": _hq.to_dict(),
 		"links": links,
 	}
 
 
-# Restore order: clear everything, place buildings (their definitions), then pour state back in.
+# Restore order: clear, buildings (HQs register themselves), fields, HQ policies, links, money, time.
 func _restore(data: Dictionary) -> void:
 	_world.clear_all()
 	_production.clear()
 	_transfers.clear()
 	_economy.clear_sellers()
 	_farming.clear()
+	_hq.clear()
 	var by_id := {}
 	for raw in data.get("buildings", []):
 		var entry: Dictionary = raw
@@ -112,11 +115,10 @@ func _restore(data: Dictionary) -> void:
 			push_error("Save refers to unknown building '%s'." % entry["building_id"])
 			continue
 		var origin := Vector2i(int(entry["cell_x"]), int(entry["cell_y"]))
-		var building := _world.place_building(definition, origin)
+		var building := _world.place_building(definition, origin, StringName(entry["instance_id"]))
 		if building == null:
 			push_error("Could not place '%s' at %s." % [definition.id, origin])
 			continue
-		building.instance_id = StringName(entry["instance_id"])
 		building.input_inventory.load_dict(entry.get("input_inventory", {}))
 		building.output_inventory.load_dict(entry.get("output_inventory", {}))
 		var machine := _production.get_machine(building)
@@ -124,7 +126,8 @@ func _restore(data: Dictionary) -> void:
 			machine.load_dict(entry["machine"])
 		by_id[building.instance_id] = building
 	_world.next_building_number = int(data.get("next_building_number", by_id.size() + 1))
-	_farming.load_field_save_data(data.get("fields", []))
+	_farming.load_save_data(data.get("farming", {}))
+	_hq.load_dict(data.get("hq", {}))
 	for raw in data.get("links", []):
 		var link_entry: Dictionary = raw
 		var source: Building = by_id.get(StringName(link_entry["source"]))

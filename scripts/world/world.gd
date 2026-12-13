@@ -63,7 +63,7 @@ func get_placement_error(data: BuildingData, origin: Vector2i) -> String:
 
 
 # Validate first, mutate second: nothing changes unless every check passes.
-func place_building(data: BuildingData, origin: Vector2i) -> Building:
+func place_building(data: BuildingData, origin: Vector2i, forced_id: StringName = &"") -> Building:
 	if get_placement_error(data, origin) != "":
 		return null
 	if data.scene == null:
@@ -73,8 +73,10 @@ func place_building(data: BuildingData, origin: Vector2i) -> Building:
 	if building == null:
 		push_error("The scene of '%s' must have building.gd on its root." % data.id)
 		return null
-	var instance_id := StringName("building_%04d" % next_building_number)
-	next_building_number += 1
+	var instance_id := forced_id
+	if instance_id == &"":
+		instance_id = StringName("building_%04d" % next_building_number)
+		next_building_number += 1
 	building.setup(data, origin, instance_id)
 	building.position = grid.cell_to_local_origin(origin)
 	building_layer.add_child(building)
@@ -94,10 +96,10 @@ func cell_resource(cell: Vector2i) -> String:
 func get_all_buildings() -> Array[Building]:
 	var seen := {}
 	var result: Array[Building] = []
-	for building: Building in occupied_cells.values():
-		if not seen.has(building):
-			seen[building] = true
-			result.append(building)
+	for occupant in occupied_cells.values():
+		if occupant is Building and not seen.has(occupant):
+			seen[occupant] = true
+			result.append(occupant as Building)
 	return result
 
 
@@ -106,3 +108,16 @@ func clear_all() -> void:
 		child.queue_free()
 		occupied_cells.clear()
 		next_building_number = 1
+
+func get_occupant(cell: Vector2i) -> Object:
+	return occupied_cells.get(cell)
+
+
+func occupy_cells(cells: Array[Vector2i], occupant: Object) -> void:
+	for cell in cells:
+		occupied_cells[cell] = occupant
+
+
+func release_cells(cells: Array[Vector2i]) -> void:
+	for cell in cells:
+		occupied_cells.erase(cell)

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://uua8pss3cegp"]
+
+[ext_resource type="Script" uid="uid://nnq1pjda5ksa" path="res://scripts/data/building_data.gd" id="1_mo2sa"]
+[ext_resource type="PackedScene" uid="uid://c354b3fcow3el" path="res://scenes/buildings/farm_hq.tscn" id="1_xfc0t"]
+
+[resource]
+script = ExtResource("1_mo2sa")
+id = &"farm_hq"
+display_name = "Farm HQ"
+footprint = Vector2i(3, 3)
+construction_cost = 300
+category = &"farm"
+scene = ExtResource("1_xfc0t")
+color = Color(0.76121837, 0.50598454, 0.9495124, 1)
+accepted_items = Array[StringName]([&"fertilizer_basic"])
+output_capacity = 600
+is_farm_hq = true
+management_radius = 12
+metadata/_custom_type_script = "uid://nnq1pjda5ksa"

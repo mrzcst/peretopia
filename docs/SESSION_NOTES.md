@@ -60,3 +60,18 @@ What is broken / unfinished:
 - The fertilization percentage seems to stay on the same level if there is fertilizer when it should go up to 100%
 Next step (one sentence): Create a new to do list, remove useless things, add usefull things and a point to the game
 Commit: !!! W12 was completed !!!
+
+
+## 13/12/2026 - Volume 1 Finished 
+Worked on:
+- Started new updates (Volumes)
+- Changed the way clock works (only visuals) it begins with day 1, 1 day = 24
+- Changed how farms work, added the Farm HQ and you can build farms around it 
+- Added panels to view info about the farms and about the Farm HQ
+- Fields now run them selves
+What works: 
+- Almost everything is fine
+What is broken / unfinished:
+- Now fields run them selves, so they are always running, maybe to do it manually initially
+Next step (one sentence): Start the Volume 2
+Commit: Volume 1 Finished

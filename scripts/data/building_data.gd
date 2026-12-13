@@ -10,7 +10,7 @@ extends Resource
 @export var color: Color = Color(0.8, 0.6, 0.2)
 @export var icon: Texture2D
 
-@export_group("Gameplay (used from later weekends)")
+@export_group("Gameplay")
 @export var needs_fieldable_soil: bool = false
 @export var is_field: bool = false
 @export var recipe_id: StringName = &""
@@ -22,3 +22,5 @@ extends Resource
 @export var extracts_item: StringName = &""
 @export var extract_amount: int = 1 # per simulation step
 @export var required_resource: StringName = &""
+@export var is_farm_hq: bool = false
+@export var management_radius: int = 0       # cells; fields must have their centre inside it

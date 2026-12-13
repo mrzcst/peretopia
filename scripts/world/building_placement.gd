@@ -73,6 +73,10 @@ func _draw() -> void:
 	var origin_px := world.grid.cell_to_local_origin(hovered_cell)
 	var size_px := Vector2(current_data.footprint * WorldGrid.CELL_SIZE)
 	draw_rect(Rect2(origin_px, size_px), color)
+	if current_data.is_farm_hq and current_data.management_radius > 0:
+		var centre := origin_px + size_px * 0.5
+		var radius_px := current_data.management_radius * float(WorldGrid.CELL_SIZE.x)
+		draw_arc(centre, radius_px, 0.0, TAU, 96, Color(1, 1, 1, 0.5), 2.0)
 	if not ok:
 		draw_string(ThemeDB.fallback_font, origin_px + Vector2(4, -6), error_text,
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)

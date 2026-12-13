@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dy2klwcj0vpww"]
+
+[ext_resource type="Script" uid="uid://3kr5sp7lboka" path="res://tests/test_w01_clock.gd" id="1_0ovtx"]
+
+[node name="Node" type="Node" unique_id=1877094700]
+script = ExtResource("1_0ovtx")
