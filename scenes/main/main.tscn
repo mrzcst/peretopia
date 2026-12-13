@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ddlm123drgea" path="res://scenes/ui/hud.tscn" id="6_b1x3f"]
 [ext_resource type="Script" uid="uid://bluumcdi4mw6d" path="res://scripts/production/production_manager.gd" id="6_ow5a4"]
 [ext_resource type="Script" uid="uid://cv7ulcyeka1fx" path="res://scripts/persistence/save_manager.gd" id="7_hujxm"]
+[ext_resource type="Script" uid="uid://dwbqhtc0a7qtf" path="res://scripts/farming/farm_hq_manager.gd" id="8_b1x3f"]
 [ext_resource type="Script" uid="uid://c8lghr2v61dln" path="res://scripts/economy/economy_manager.gd" id="8_yyfjg"]
 
 [node name="Main" type="Node" unique_id=1499121579]
@@ -36,3 +37,6 @@ script = ExtResource("8_yyfjg")
 
 [node name="SaveManager" type="Node" parent="." unique_id=424960914]
 script = ExtResource("7_hujxm")
+
+[node name="FarmHQManager" type="Node" parent="." unique_id=1357978841]
+script = ExtResource("8_b1x3f")

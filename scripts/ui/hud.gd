@@ -40,8 +40,8 @@ func set_money(amount: int) -> void:
 	money_label.text = "Money: %d" % amount
 
 
-func set_time(seconds: float) -> void:
-	time_label.text = "Time: %02d:%02d" % [int(seconds) / 60, int(seconds) % 60]
+func set_clock_text(text: String) -> void:
+	time_label.text = text
 
 
 func set_tool_name(tool_name: String) -> void:
